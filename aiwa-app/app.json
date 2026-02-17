@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Aiwa",
+    "slug": "aiwa-app",
+    "scheme": "aiwa",
+    "plugins": [
+      "expo-router",
+      "expo-notifications"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

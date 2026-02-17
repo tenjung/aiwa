@@ -1,0 +1,36 @@
+import { StyleSheet, Text, View } from "react-native";
+
+type TagRowProps = {
+  tags: string[];
+};
+
+export function TagRow({ tags }: TagRowProps) {
+  return (
+    <View style={styles.row}>
+      {tags.map((tag) => (
+        <View key={tag} style={styles.tag}>
+          <Text style={styles.text}>#{tag}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  tag: {
+    backgroundColor: "#eff6ff",
+    borderRadius: 999,
+    paddingVertical: 6,
+    paddingHorizontal: 10,
+  },
+  text: {
+    color: "#1d4ed8",
+    fontSize: 12,
+    fontWeight: "600",
+  },
+});
