@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
+import { colors } from "@/styles/theme";
 
 type TagRowProps = {
   tags: string[];
@@ -23,13 +24,15 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   tag: {
-    backgroundColor: "#eff6ff",
+    backgroundColor: colors.surfaceAlt,
     borderRadius: 999,
     paddingVertical: 6,
     paddingHorizontal: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   text: {
-    color: "#1d4ed8",
+    color: colors.primaryPressed,
     fontSize: 12,
     fontWeight: "600",
   },

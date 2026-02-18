@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SectionCard } from "@/components/SectionCard";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 const options: Array<{ key: "all" | "owner" | "non_owner"; label: string }> = [
   { key: "all", label: "전체" },
@@ -41,23 +42,23 @@ export default function ProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6" },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 24 },
-  label: { fontSize: 14, color: "#334155", marginBottom: 10 },
+  label: { fontSize: 14, color: colors.textStrong, marginBottom: 10 },
   row: { flexDirection: "row", gap: 8 },
   chip: {
     borderWidth: 1,
-    borderColor: "#cbd5e1",
+    borderColor: colors.border,
     borderRadius: 999,
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
   },
   chipActive: {
-    borderColor: "#0f766e",
-    backgroundColor: "#ccfbf1",
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceAlt,
   },
-  chipText: { color: "#475569", fontWeight: "600" },
-  chipTextActive: { color: "#134e4a" },
-  bullet: { color: "#334155", marginBottom: 6 },
+  chipText: { color: colors.text, fontWeight: "600" },
+  chipTextActive: { color: colors.primaryPressed },
+  bullet: { color: colors.textStrong, marginBottom: 6 },
 });

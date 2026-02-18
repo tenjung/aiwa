@@ -4,6 +4,7 @@ import { SectionCard } from "@/components/SectionCard";
 import { TagRow } from "@/components/TagRow";
 import { useNeighborhoodFeed } from "@/features/neighborhood/queries";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 export default function HomeScreen() {
   const router = useRouter();
@@ -15,7 +16,7 @@ export default function HomeScreen() {
   if (isLoading || (isFetching && !data)) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#0f766e" />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -25,7 +26,7 @@ export default function HomeScreen() {
       <View style={styles.center}>
         <Text style={styles.errorTitle}>데이터를 불러오지 못했어요</Text>
         <Text style={styles.errorText}>{error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."}</Text>
-        <Pressable style={styles.primaryButton} onPress={() => refetch()}>
+        <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]} onPress={() => refetch()}>
           <Text style={styles.primaryButtonText}>다시 시도</Text>
         </Pressable>
       </View>
@@ -36,7 +37,7 @@ export default function HomeScreen() {
     return (
       <View style={styles.center}>
         <Text style={styles.errorTitle}>표시할 동네 데이터가 없어요</Text>
-        <Pressable style={styles.primaryButton} onPress={() => refetch()}>
+        <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]} onPress={() => refetch()}>
           <Text style={styles.primaryButtonText}>새로고침</Text>
         </Pressable>
       </View>
@@ -77,7 +78,7 @@ export default function HomeScreen() {
 
       <SectionCard title="빠른 이동">
         <Pressable
-          style={styles.primaryButton}
+          style={({ pressed }) => [styles.primaryButton, pressed && styles.primaryButtonPressed]}
           onPress={() => router.push({ pathname: "/neighborhood/[id]" as any, params: { id: selected.id } })}
         >
           <Text style={styles.primaryButtonText}>동네 상세 보기</Text>
@@ -90,7 +91,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: "#f3f4f6",
+    backgroundColor: colors.background,
   },
   content: {
     padding: 16,
@@ -104,28 +105,28 @@ const styles = StyleSheet.create({
   logo: {
     fontSize: 24,
     fontWeight: "800",
-    color: "#0f172a",
+    color: colors.textStrong,
   },
   subtitle: {
     marginTop: 8,
     marginBottom: 14,
-    color: "#475569",
+    color: colors.text,
   },
   errorTitle: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#0f172a",
+    color: colors.textStrong,
     marginBottom: 8,
   },
   errorText: {
-    color: "#64748b",
+    color: colors.text,
     marginBottom: 14,
     textAlign: "center",
     paddingHorizontal: 24,
   },
   neighborhoodItem: {
-    backgroundColor: "#f8fafc",
-    borderColor: "#e2e8f0",
+    backgroundColor: colors.surface,
+    borderColor: colors.border,
     borderWidth: 1,
     borderRadius: 12,
     padding: 12,
@@ -136,8 +137,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   neighborhoodItemActive: {
-    borderColor: "#0f766e",
-    backgroundColor: "#ecfeff",
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceAlt,
   },
   neighborhoodName: {
     fontSize: 15,
@@ -145,11 +146,11 @@ const styles = StyleSheet.create({
   },
   neighborhoodSummary: {
     marginTop: 2,
-    color: "#64748b",
+    color: colors.text,
     maxWidth: 220,
   },
   score: {
-    color: "#0f766e",
+    color: colors.primaryPressed,
     fontWeight: "700",
   },
   metrics: {
@@ -159,17 +160,20 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   metric: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: colors.secondary,
     borderRadius: 999,
     paddingVertical: 6,
     paddingHorizontal: 10,
-    color: "#0f172a",
+    color: colors.textStrong,
   },
   primaryButton: {
-    backgroundColor: "#0f766e",
+    backgroundColor: colors.primary,
     borderRadius: 12,
     alignItems: "center",
     paddingVertical: 12,
+  },
+  primaryButtonPressed: {
+    backgroundColor: colors.primaryPressed,
   },
   primaryButtonText: {
     color: "#ffffff",

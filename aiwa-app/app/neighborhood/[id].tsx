@@ -4,6 +4,7 @@ import { SectionCard } from "@/components/SectionCard";
 import { TagRow } from "@/components/TagRow";
 import { useNeighborhoodFeed } from "@/features/neighborhood/queries";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 export default function NeighborhoodDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -38,7 +39,7 @@ export default function NeighborhoodDetailScreen() {
           <Text style={styles.metric}>공원 {neighborhood.parks}</Text>
           <Text style={styles.metric}>{neighborhood.hasKidsHospital ? "소아과 접근 양호" : "소아과 접근 보통"}</Text>
         </View>
-        <Pressable style={styles.button} onPress={() => toggleSavedNeighborhood(neighborhood.id)}>
+        <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} onPress={() => toggleSavedNeighborhood(neighborhood.id)}>
           <Text style={styles.buttonText}>{isSaved ? "관심 동네 해제" : "관심 동네 저장"}</Text>
         </Pressable>
       </SectionCard>
@@ -56,30 +57,33 @@ export default function NeighborhoodDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6" },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 24 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   metrics: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
   metric: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: colors.secondary,
     borderRadius: 999,
     paddingVertical: 6,
     paddingHorizontal: 10,
-    color: "#0f172a",
+    color: colors.textStrong,
   },
   button: {
     marginTop: 12,
-    backgroundColor: "#0f766e",
+    backgroundColor: colors.primary,
     borderRadius: 10,
     alignItems: "center",
     paddingVertical: 10,
+  },
+  buttonPressed: {
+    backgroundColor: colors.primaryPressed,
   },
   buttonText: { color: "#ffffff", fontWeight: "700" },
   row: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#e2e8f0",
+    borderBottomColor: colors.border,
   },
-  name: { fontSize: 15, fontWeight: "700", color: "#111827" },
-  meta: { marginTop: 2, color: "#475569" },
+  name: { fontSize: 15, fontWeight: "700", color: colors.textStrong },
+  meta: { marginTop: 2, color: colors.text },
 });

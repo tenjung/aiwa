@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SectionCard } from "@/components/SectionCard";
 import { useNeighborhoodFeed } from "@/features/neighborhood/queries";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 export default function MapScreen() {
   const { data } = useNeighborhoodFeed();
@@ -35,24 +36,24 @@ export default function MapScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6" },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 24 },
   mapPlaceholder: {
     height: 220,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#99f6e4",
-    backgroundColor: "#ecfeff",
+    borderColor: colors.accent,
+    backgroundColor: colors.surfaceAlt,
     alignItems: "center",
     justifyContent: "center",
   },
-  mapText: { fontSize: 20, fontWeight: "700", color: "#115e59" },
-  mapSub: { marginTop: 6, color: "#0f766e" },
+  mapText: { fontSize: 20, fontWeight: "700", color: colors.textStrong },
+  mapSub: { marginTop: 6, color: colors.text },
   row: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#e2e8f0",
+    borderBottomColor: colors.border,
   },
-  name: { fontSize: 15, fontWeight: "700", color: "#111827" },
-  meta: { marginTop: 2, color: "#475569" },
+  name: { fontSize: 15, fontWeight: "700", color: colors.textStrong },
+  meta: { marginTop: 2, color: colors.text },
 });

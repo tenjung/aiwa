@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SectionCard } from "@/components/SectionCard";
 import { useNeighborhoodFeed } from "@/features/neighborhood/queries";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 export default function CommunityScreen() {
   const { data } = useNeighborhoodFeed();
@@ -29,14 +30,14 @@ export default function CommunityScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6" },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 24 },
   post: {
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: "#e2e8f0",
+    borderBottomColor: colors.border,
   },
-  title: { fontSize: 15, fontWeight: "700", color: "#0f172a" },
-  meta: { marginTop: 4, fontSize: 12, color: "#64748b" },
-  contentText: { marginTop: 8, color: "#334155", lineHeight: 20 },
+  title: { fontSize: 15, fontWeight: "700", color: colors.textStrong },
+  meta: { marginTop: 4, fontSize: 12, color: colors.textSoft },
+  contentText: { marginTop: 8, color: colors.text, lineHeight: 20 },
 });

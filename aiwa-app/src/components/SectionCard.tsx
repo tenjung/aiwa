@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import { colors } from "@/styles/theme";
 
 type SectionCardProps = {
   title: string;
@@ -19,22 +20,22 @@ export function SectionCard({ title, subtitle, children }: SectionCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#ffffff",
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#e5e7eb",
+    borderColor: colors.border,
   },
   title: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#111827",
+    color: colors.textStrong,
   },
   subtitle: {
     marginTop: 4,
     fontSize: 13,
-    color: "#6b7280",
+    color: colors.text,
   },
   body: {
     marginTop: 12,

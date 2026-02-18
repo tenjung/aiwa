@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { SectionCard } from "@/components/SectionCard";
 import { useNeighborhoodFeed } from "@/features/neighborhood/queries";
 import { useAppStore } from "@/store/app";
+import { colors } from "@/styles/theme";
 
 export default function SavedScreen() {
   const router = useRouter();
@@ -29,12 +30,12 @@ export default function SavedScreen() {
             </View>
             <View style={styles.actions}>
               <Pressable
-                style={styles.linkButton}
+                style={({ pressed }) => [styles.linkButton, pressed && styles.linkButtonPressed]}
                 onPress={() => router.push({ pathname: "/neighborhood/[id]" as any, params: { id: n.id } })}
               >
                 <Text style={styles.linkText}>상세</Text>
               </Pressable>
-              <Pressable style={styles.removeButton} onPress={() => toggleSavedNeighborhood(n.id)}>
+              <Pressable style={({ pressed }) => [styles.removeButton, pressed && styles.removeButtonPressed]} onPress={() => toggleSavedNeighborhood(n.id)}>
                 <Text style={styles.removeText}>해제</Text>
               </Pressable>
             </View>
@@ -46,32 +47,38 @@ export default function SavedScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#f3f4f6" },
+  screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 24 },
-  empty: { color: "#64748b" },
+  empty: { color: colors.text },
   row: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: "#e2e8f0",
+    borderBottomColor: colors.border,
     flexDirection: "row",
     justifyContent: "space-between",
     gap: 10,
   },
-  name: { fontSize: 15, fontWeight: "700", color: "#111827" },
-  summary: { marginTop: 3, color: "#64748b", maxWidth: 180 },
+  name: { fontSize: 15, fontWeight: "700", color: colors.textStrong },
+  summary: { marginTop: 3, color: colors.text, maxWidth: 180 },
   actions: { flexDirection: "row", gap: 8, alignItems: "center" },
   linkButton: {
-    backgroundColor: "#0f766e",
+    backgroundColor: colors.primary,
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
+  },
+  linkButtonPressed: {
+    backgroundColor: colors.primaryPressed,
   },
   linkText: { color: "#ffffff", fontWeight: "700" },
   removeButton: {
-    backgroundColor: "#e2e8f0",
+    backgroundColor: colors.primaryDisabled,
     borderRadius: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
   },
-  removeText: { color: "#334155", fontWeight: "700" },
+  removeButtonPressed: {
+    opacity: 0.75,
+  },
+  removeText: { color: colors.textStrong, fontWeight: "700" },
 });
