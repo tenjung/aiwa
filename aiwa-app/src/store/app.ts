@@ -12,9 +12,9 @@ type AppState = {
 
 export const useAppStore = create<AppState>((set) => ({
   appName: "아이와 (Aiwa)",
-  selectedNeighborhoodId: "janghyeon",
+  selectedNeighborhoodId: "songdo-gonggu",
   housingType: "all",
-  savedNeighborhoodIds: ["janghyeon"],
+  savedNeighborhoodIds: ["songdo-gonggu"],
   setSelectedNeighborhoodId: (id) => set({ selectedNeighborhoodId: id }),
   setHousingType: (type) => set({ housingType: type }),
   toggleSavedNeighborhood: (id) =>
