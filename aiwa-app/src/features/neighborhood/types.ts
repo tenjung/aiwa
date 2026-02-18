@@ -25,6 +25,7 @@ export type CommunityPost = {
   neighborhoodId: string;
   title: string;
   author: string;
+  authorType: "resident" | "visitor";
   createdAt: string;
   content: string;
   likes: number;

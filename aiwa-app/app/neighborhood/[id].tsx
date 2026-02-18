@@ -10,6 +10,9 @@ export default function NeighborhoodDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data } = useNeighborhoodFeed();
   const savedNeighborhoodIds = useAppStore((s) => s.savedNeighborhoodIds);
+  const verifiedNeighborhoodId = useAppStore((s) => s.verifiedNeighborhoodId);
+  const verifyNeighborhood = useAppStore((s) => s.verifyNeighborhood);
+  const clearNeighborhoodVerification = useAppStore((s) => s.clearNeighborhoodVerification);
   const toggleSavedNeighborhood = useAppStore((s) => s.toggleSavedNeighborhood);
 
   if (!data) {
@@ -28,6 +31,7 @@ export default function NeighborhoodDetailScreen() {
 
   const spots = data.localSpots.filter((spot) => spot.neighborhoodId === neighborhood.id);
   const isSaved = savedNeighborhoodIds.includes(neighborhood.id);
+  const isVerified = verifiedNeighborhoodId === neighborhood.id;
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -38,6 +42,17 @@ export default function NeighborhoodDetailScreen() {
           <Text style={styles.metric}>셔틀 {neighborhood.shuttleLines}</Text>
           <Text style={styles.metric}>공원 {neighborhood.parks}</Text>
           <Text style={styles.metric}>{neighborhood.hasKidsHospital ? "소아과 접근 양호" : "소아과 접근 보통"}</Text>
+        </View>
+        <View style={[styles.verificationBox, isVerified ? styles.verificationBoxActive : null]}>
+          <Text style={[styles.verificationText, isVerified ? styles.verificationTextActive : null]}>
+            {isVerified ? "우리동네 인증 완료" : "아직 우리동네 미인증"}
+          </Text>
+          <Pressable
+            style={({ pressed }) => [styles.verifyButton, isVerified ? styles.verifyButtonMuted : null, pressed && styles.verifyButtonPressed]}
+            onPress={() => (isVerified ? clearNeighborhoodVerification() : verifyNeighborhood(neighborhood.id))}
+          >
+            <Text style={styles.verifyButtonText}>{isVerified ? "인증 해제" : "우리동네 인증하기"}</Text>
+          </Pressable>
         </View>
         <Pressable style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]} onPress={() => toggleSavedNeighborhood(neighborhood.id)}>
           <Text style={styles.buttonText}>{isSaved ? "관심 동네 해제" : "관심 동네 저장"}</Text>
@@ -67,6 +82,43 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 10,
     color: colors.textStrong,
+  },
+  verificationBox: {
+    marginTop: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    padding: 12,
+    gap: 10,
+  },
+  verificationBoxActive: {
+    borderColor: colors.primary,
+    backgroundColor: colors.surfaceAlt,
+  },
+  verificationText: {
+    color: colors.text,
+    fontWeight: "600",
+  },
+  verificationTextActive: {
+    color: colors.primaryPressed,
+  },
+  verifyButton: {
+    alignSelf: "flex-start",
+    backgroundColor: colors.primary,
+    borderRadius: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  verifyButtonPressed: {
+    backgroundColor: colors.primaryPressed,
+  },
+  verifyButtonMuted: {
+    backgroundColor: colors.primaryDisabled,
+  },
+  verifyButtonText: {
+    color: "#ffffff",
+    fontWeight: "700",
   },
   button: {
     marginTop: 12,

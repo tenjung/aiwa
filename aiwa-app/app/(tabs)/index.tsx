@@ -11,6 +11,7 @@ export default function HomeScreen() {
   const { data, isLoading, isError, error, refetch, isFetching } = useNeighborhoodFeed();
   const appName = useAppStore((s) => s.appName);
   const selectedNeighborhoodId = useAppStore((s) => s.selectedNeighborhoodId);
+  const verifiedNeighborhoodId = useAppStore((s) => s.verifiedNeighborhoodId);
   const setSelectedNeighborhoodId = useAppStore((s) => s.setSelectedNeighborhoodId);
 
   if (isLoading || (isFetching && !data)) {
@@ -68,6 +69,9 @@ export default function HomeScreen() {
       </SectionCard>
 
       <SectionCard title="선택된 동네 핵심 태그">
+        <Text style={styles.verificationStatus}>
+          {verifiedNeighborhoodId === selected.id ? "우리동네 인증 완료" : "아직 우리동네 미인증"}
+        </Text>
         <TagRow tags={selected.tags} />
         <View style={styles.metrics}>
           <Text style={styles.metric}>어린이집 {selected.daycareCount}</Text>
@@ -158,6 +162,11 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: 8,
     marginTop: 10,
+  },
+  verificationStatus: {
+    color: colors.primaryPressed,
+    fontWeight: "700",
+    marginBottom: 8,
   },
   metric: {
     backgroundColor: colors.secondary,
